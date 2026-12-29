@@ -64,7 +64,6 @@ type SelectContextValue = {
   required?: boolean;
   onOpenChange(open: boolean): void;
   dir: SelectProps['dir'];
-  explicitDir: boolean;
   triggerPointerDownPosRef: React.MutableRefObject<{ x: number; y: number } | null>;
   disabled?: boolean;
 };
@@ -181,7 +180,6 @@ const Select: React.FC<SelectProps> = (props: ScopedProps<SelectProps>) => {
         open={open}
         onOpenChange={setOpen}
         dir={direction}
-        explicitDir={dir !== undefined}
         triggerPointerDownPosRef={triggerPointerDownPosRef}
         disabled={disabled}
       >
@@ -283,7 +281,6 @@ const SelectTrigger = React.forwardRef<SelectTriggerElement, SelectTriggerProps>
           aria-required={context.required}
           aria-autocomplete="none"
           dir={context.dir}
-          data-vds-dir={context.explicitDir || triggerProps.dir !== undefined ? undefined : ""}
           data-state={context.open ? 'open' : 'closed'}
           disabled={isDisabled}
           data-disabled={isDisabled ? '' : undefined}
@@ -371,12 +368,12 @@ const SelectValue = React.forwardRef<SelectValueElement, SelectValueProps>(
       <Primitive.span
         className="vds-bidi"
         {...valueProps}
+        dir={valueProps.dir ?? "auto"}
         ref={composedRefs}
         // Portalled value text must not bubble item pointer events.
         style={{ pointerEvents: 'none' }}
       >
-        {React.isValidElement<React.HTMLAttributes<HTMLElement>>(text) && text.type === 'bdi'
-          ? React.cloneElement(text, { className: `${text.props.className ?? ''} vds-bidi-whole`.trim() }) : text}
+        {text}
       </Primitive.span>
     );
   }
@@ -841,7 +838,6 @@ const SelectContentImpl = React.forwardRef<
                 {...controlName(context.trigger)}
                 data-state={context.open ? 'open' : 'closed'}
                 dir={context.dir}
-                data-vds-dir={context.explicitDir || contentProps.dir !== undefined ? undefined : ""}
                 onContextMenu={(event) => event.preventDefault()}
                 {...contentProps}
                 {...popperContentProps}
@@ -1479,7 +1475,7 @@ const SelectItemText = React.forwardRef<SelectItemTextElement, SelectItemTextPro
 
     return (
       <>
-        <Primitive.span className="vds-bidi" id={itemContext.textId} {...itemTextProps} ref={composedRefs} />
+        <Primitive.span className="vds-bidi" id={itemContext.textId} {...itemTextProps} dir={itemTextProps.dir ?? "auto"} ref={composedRefs} />
 
         {/* Portal the select item text into the trigger value node */}
         {itemContext.isSelected && context.valueNode && !context.valueNodeHasChildren

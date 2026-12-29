@@ -390,7 +390,7 @@ const DatePickerContent = forwardRef<HTMLDivElement, DatePickerProps>(function D
     >
       <input {...inputProps} ref={nativeInputRef} form={props.form} />
       {label ? (
-        <span {...labelProps} className="vds-date-picker-label vds-bidi">
+        <span dir="auto" {...labelProps} className="vds-date-picker-label vds-bidi">
           {label}
         </span>
       ) : null}
@@ -408,7 +408,6 @@ const DatePickerContent = forwardRef<HTMLDivElement, DatePickerProps>(function D
               className="vds-date-picker-content"
               data-size={size}
               dir={direction}
-              data-vds-dir=""
               onOpenAutoFocus={focusPickerOnOpen}
               {...focusReturn}
             >
@@ -508,7 +507,7 @@ const DatePickerContent = forwardRef<HTMLDivElement, DatePickerProps>(function D
       ) : null}
 
       {description ? (
-        <span {...descriptionProps} className="vds-date-picker-description vds-bidi">
+        <span dir="auto" {...descriptionProps} className="vds-date-picker-description vds-bidi">
           {description}
         </span>
       ) : null}
@@ -520,7 +519,7 @@ const DatePickerContent = forwardRef<HTMLDivElement, DatePickerProps>(function D
         data-empty={isInvalid && errorMessage ? undefined : ""}
         className="vds-date-picker-error"
       >
-        <span className="vds-date-picker-error-body vds-bidi">{errorMessage}</span>
+        <span dir="auto" className="vds-date-picker-error-body vds-bidi">{errorMessage}</span>
       </span>
     </div>
   );

@@ -1,4 +1,4 @@
-import { cn, useDirection } from "@virtari-packages/utils";
+import { cn, controlText, useDirection } from "@virtari-packages/utils";
 import type { ComponentRef, Ref } from "react";
 import * as TooltipPrimitive from "@virtari-packages/primitives/tooltip";
 import { DirectionProvider } from "@virtari-packages/primitives/direction";
@@ -80,10 +80,10 @@ export function TooltipContent({
         collisionPadding={collisionPadding}
         data-size={size}
         data-variant={variant}
-        className={cn("vds-tooltip-content vds-bidi", className)}
+        className={cn("vds-tooltip-content", className)}
         {...props}
       >
-        {children}
+        {controlText(children, "vds-bidi", props.dir)}
         {arrow ? <TooltipPrimitive.Arrow className="vds-tooltip-arrow" /> : null}
       </TooltipPrimitive.Content>
     </TooltipPrimitive.Portal>

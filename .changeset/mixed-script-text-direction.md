@@ -5,8 +5,10 @@
 "@virtari-packages/react-alert": patch
 "@virtari-packages/react-alert-dialog": patch
 "@virtari-packages/react-avatar": patch
+"@virtari-packages/react-badge": patch
 "@virtari-packages/react-bottom-nav": patch
 "@virtari-packages/react-breadcrumb": patch
+"@virtari-packages/react-button": patch
 "@virtari-packages/react-card": patch
 "@virtari-packages/react-carousel": patch
 "@virtari-packages/react-charts": patch
@@ -15,6 +17,7 @@
 "@virtari-packages/react-code": patch
 "@virtari-packages/react-color-ring": patch
 "@virtari-packages/react-command": patch
+"@virtari-packages/react-copy-button": patch
 "@virtari-packages/react-data-table": patch
 "@virtari-packages/react-date-picker": patch
 "@virtari-packages/react-dialog": patch
@@ -42,9 +45,10 @@
 "@virtari-packages/react-textarea": patch
 "@virtari-packages/react-timeline": patch
 "@virtari-packages/react-toast": patch
+"@virtari-packages/react-toggle": patch
 "@virtari-packages/react-tooltip": patch
 "@virtari-packages/react-tree-view": patch
 "@virtari-packages/utils": patch
 ---
 
-Fix mixed-script React text direction in LTR pages. Preserve logical alignment and explicit direction, keep the reading beginning visible when truncating, and let ordinary text fields follow their typed value.
+Fix mixed-script React text direction in LTR and RTL layouts. Text boxes use first-strong HTML direction with inherited layout alignment, including ellipsis and clamping. Unwrap a sole implicit bidi isolate in truncating labels while preserving its attributes and ref. Preserve explicit component direction, icon and control order, and existing editable-field behavior.

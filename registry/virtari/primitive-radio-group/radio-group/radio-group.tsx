@@ -129,7 +129,6 @@ const RadioGroup = React.forwardRef<RadioGroupElement, RadioGroupProps>(
             data-orientation={orientation}
             data-disabled={disabled ? '' : undefined}
             dir={direction}
-            data-vds-dir={dir === undefined ? "" : undefined}
             {...groupProps}
             ref={composedRefs}
           />

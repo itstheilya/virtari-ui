@@ -268,7 +268,7 @@ const TimeFieldContent = forwardRef<HTMLDivElement, TimeFieldProps>(function Tim
     >
       <input {...inputProps} ref={nativeInputRef} form={props.form} />
       {label ? (
-        <span {...labelProps} className="vds-time-field-label vds-bidi">
+        <span dir="auto" {...labelProps} className="vds-time-field-label vds-bidi">
           {label}
         </span>
       ) : null}
@@ -283,7 +283,6 @@ const TimeFieldContent = forwardRef<HTMLDivElement, TimeFieldProps>(function Tim
               collisionPadding={8}
               className="vds-time-field-picker-content"
               dir={direction}
-              data-vds-dir=""
               onOpenAutoFocus={focusPickerOnOpen}
               {...focusReturn}
             >
@@ -327,7 +326,7 @@ const TimeFieldContent = forwardRef<HTMLDivElement, TimeFieldProps>(function Tim
       ) : null}
 
       {description ? (
-        <span {...descriptionProps} className="vds-time-field-description vds-bidi">
+        <span dir="auto" {...descriptionProps} className="vds-time-field-description vds-bidi">
           {description}
         </span>
       ) : null}
@@ -339,7 +338,7 @@ const TimeFieldContent = forwardRef<HTMLDivElement, TimeFieldProps>(function Tim
         data-empty={isInvalid && errorMessage ? undefined : ""}
         className="vds-time-field-error"
       >
-        <span className="vds-time-field-error-body vds-bidi">{errorMessage}</span>
+        <span dir="auto" className="vds-time-field-error-body vds-bidi">{errorMessage}</span>
       </span>
     </div>
   );

@@ -1867,6 +1867,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "registryDependencies": [
         "itstheilya/virtari-ui/primitive-slot#cli-v0.2.0",
         "itstheilya/virtari-ui/util-cn#cli-v0.2.0",
+        "itstheilya/virtari-ui/util-control-text#cli-v0.2.0",
         "itstheilya/virtari-ui/virtari-base#cli-v0.2.0",
         "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"
       ],
@@ -1974,6 +1975,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/dropdown-menu#cli-v0.2.0",
         "itstheilya/virtari-ui/icons#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-slot#cli-v0.2.0",
+        "itstheilya/virtari-ui/util-bidi-text#cli-v0.2.0",
         "itstheilya/virtari-ui/util-cn#cli-v0.2.0",
         "itstheilya/virtari-ui/util-spring#cli-v0.2.0",
         "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.2.0",
@@ -2105,6 +2107,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "description": "Card source component with Virtari tokens, behavior, and editable styles.",
       "author": "Virtari",
       "registryDependencies": [
+        "itstheilya/virtari-ui/util-bidi-text#cli-v0.2.0",
         "itstheilya/virtari-ui/util-cn#cli-v0.2.0",
         "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.2.0",
         "itstheilya/virtari-ui/util-use-liquid-press#cli-v0.2.0",
@@ -3556,6 +3559,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "registryDependencies": [
         "itstheilya/virtari-ui/primitive-direction#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-dropdown-menu#cli-v0.2.0",
+        "itstheilya/virtari-ui/util-bidi-text#cli-v0.2.0",
         "itstheilya/virtari-ui/util-cn#cli-v0.2.0",
         "itstheilya/virtari-ui/util-control-text#cli-v0.2.0",
         "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.2.0",
@@ -6619,6 +6623,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/primitive-direction#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-radio-group#cli-v0.2.0",
         "itstheilya/virtari-ui/tabs#cli-v0.2.0",
+        "itstheilya/virtari-ui/util-bidi-text#cli-v0.2.0",
         "itstheilya/virtari-ui/util-cn#cli-v0.2.0",
         "itstheilya/virtari-ui/util-control-text#cli-v0.2.0",
         "itstheilya/virtari-ui/util-drag-selection#cli-v0.2.0",
@@ -6674,6 +6679,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/spinner#cli-v0.2.0",
         "itstheilya/virtari-ui/util-bidi-text#cli-v0.2.0",
         "itstheilya/virtari-ui/util-cn#cli-v0.2.0",
+        "itstheilya/virtari-ui/util-control-text#cli-v0.2.0",
         "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.2.0",
         "itstheilya/virtari-ui/util-use-direction#cli-v0.2.0",
         "itstheilya/virtari-ui/util-use-form-reset#cli-v0.2.0",
@@ -7077,6 +7083,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "registryDependencies": [
         "itstheilya/virtari-ui/util-bidi-text#cli-v0.2.0",
         "itstheilya/virtari-ui/util-cn#cli-v0.2.0",
+        "itstheilya/virtari-ui/util-control-text#cli-v0.2.0",
         "itstheilya/virtari-ui/util-list-motion#cli-v0.2.0",
         "itstheilya/virtari-ui/util-use-composed-refs#cli-v0.2.0",
         "itstheilya/virtari-ui/virtari-base#cli-v0.2.0",
@@ -7115,6 +7122,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
       "registryDependencies": [
         "itstheilya/virtari-ui/primitive-direction#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-tabs#cli-v0.2.0",
+        "itstheilya/virtari-ui/util-bidi-text#cli-v0.2.0",
         "itstheilya/virtari-ui/util-cn#cli-v0.2.0",
         "itstheilya/virtari-ui/util-control-text#cli-v0.2.0",
         "itstheilya/virtari-ui/util-drag-selection#cli-v0.2.0",
@@ -7548,6 +7556,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/primitive-direction#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-tooltip#cli-v0.2.0",
         "itstheilya/virtari-ui/util-cn#cli-v0.2.0",
+        "itstheilya/virtari-ui/util-control-text#cli-v0.2.0",
         "itstheilya/virtari-ui/util-use-direction#cli-v0.2.0",
         "itstheilya/virtari-ui/virtari-base#cli-v0.2.0",
         "itstheilya/virtari-ui/virtari-license#cli-v0.2.0"

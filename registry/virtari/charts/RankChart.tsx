@@ -38,7 +38,7 @@ export function RankChart({ data, limit = 8, color = 1, onSelect, ...frame }: Ra
       summary={ranked.map((item, i) => `${i + 1}. ${seriesLabel(item)} ${write(item.value)}`).join(", ")}
     >
       {({ rtl, setActive: report }) => (
-        <div className="vds-chart-rank" dir={rtl ? "rtl" : "ltr"} data-vds-dir="" aria-hidden={onSelect ? undefined : true}>
+        <div className="vds-chart-rank" dir={rtl ? "rtl" : "ltr"} aria-hidden={onSelect ? undefined : true}>
           {rows.map((item) => {
             const rank = place.get(item.key)!;
             const point = (on: boolean) => {
@@ -56,7 +56,7 @@ export function RankChart({ data, limit = 8, color = 1, onSelect, ...frame }: Ra
               <>
                 <span className="vds-chart-rank-bar" aria-hidden="true" />
                 {item.media}
-                <span className="vds-chart-rank-name vds-bidi">{seriesLabel(item)}</span>
+                <span dir="auto" className="vds-chart-rank-name vds-bidi">{seriesLabel(item)}</span>
                 <ChartValue value={item.value} format={frame.format} locale={frame.locale} />
               </>
             );

@@ -198,7 +198,6 @@ export const CommandItem = forwardRef<HTMLDivElement, CommandItemProps>(
     },
     ref,
   ) {
-    const text = bidiText(children);
     return (
       <CommandPrimitive.Item
         ref={ref}
@@ -210,7 +209,7 @@ export const CommandItem = forwardRef<HTMLDivElement, CommandItemProps>(
             {leftSection}
           </span>
         ) : null}
-        <span className="vds-command-item-label vds-bidi">{text === children ? controlText(children) : <span className="vds-bidi">{text}</span>}</span>
+        <span className="vds-command-item-label">{controlText(bidiText(children, "vds-control-text", props.dir), undefined, props.dir)}</span>
         {rightSection ? (
           <span className="vds-command-item-right">{rightSection}</span>
         ) : null}
@@ -235,7 +234,7 @@ export const CommandEmpty = forwardRef<HTMLDivElement, CommandEmptyProps>(
         className={cn("vds-command-empty", className)}
         {...props}
       >
-        {props.asChild ? children : controlText(children, "vds-bidi")}
+        {props.asChild ? children : controlText(children, "vds-bidi", props.dir)}
       </CommandPrimitive.Empty>
     );
   },
@@ -252,7 +251,7 @@ export const CommandLoading = forwardRef<HTMLDivElement, CommandLoadingProps>(
         className={cn("vds-command-loading", className)}
         {...props}
       >
-        {props.asChild ? children : controlText(children, "vds-bidi")}
+        {props.asChild ? children : controlText(children, "vds-bidi", props.dir)}
       </CommandPrimitive.Loading>
     );
   },

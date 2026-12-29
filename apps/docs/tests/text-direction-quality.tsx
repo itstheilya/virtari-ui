@@ -3,6 +3,7 @@ import { flushSync } from "react-dom";
 import { Text, Heading } from "@virtari-packages/react-text";
 import { Input } from "@virtari-packages/react-input";
 import { Textarea } from "@virtari-packages/react-textarea";
+import { Badge } from "@virtari-packages/react-badge";
 import { Button } from "@virtari-packages/react-button";
 import { CheckboxField } from "@virtari-packages/react-checkbox";
 import { Card, CardHeader, CardTitle, CardDescription } from "@virtari-packages/react-card";
@@ -10,6 +11,10 @@ import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@
 import { Tabs, TabsList, TabsTrigger } from "@virtari-packages/react-tabs";
 import { PillRadio, PillRadioItem } from "@virtari-packages/react-radio-group";
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem, Combobox, ComboboxTrigger } from "@virtari-packages/react-select";
+import { DataTable } from "@virtari-packages/react-data-table";
+import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbPage } from "@virtari-packages/react-breadcrumb";
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "@virtari-packages/react-dropdown-menu";
+import { IconUser } from "@virtari-packages/react-icons";
 import { Stack, Container } from "@virtari-packages/react-layout";
 import "@virtari-packages/core";
 import "@virtari-packages/tokens";
@@ -18,6 +23,7 @@ import "@virtari-packages/react-text/heading/styles";
 import "@virtari-packages/react-input/styles";
 import "@virtari-packages/react-textarea/styles";
 import "@virtari-packages/react-button/styles";
+import "@virtari-packages/react-badge/styles";
 import "@virtari-packages/react-checkbox/styles";
 import "@virtari-packages/react-card/styles";
 import "@virtari-packages/react-table/styles";
@@ -26,10 +32,63 @@ import "@virtari-packages/react-radio-group/styles";
 import "@virtari-packages/react-select/styles";
 import "@virtari-packages/react-select/combobox/styles";
 import "@virtari-packages/react-layout/styles";
+import "@virtari-packages/react-data-table/styles";
+import "@virtari-packages/react-breadcrumb/styles";
+import "@virtari-packages/react-dropdown-menu/styles";
+import type { CSSProperties } from "react";
 
 const mixed = "جلسه Q3.";
 const longName = "آزاده احمدی محمدی رضایی";
 const english = "English Q3.";
+const longEnglish = "Alexandra Mary Elizabeth Johnson";
+const narrow = { inlineSize: "var(--vds-space-32)" };
+const cut: CSSProperties = { ...narrow, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" };
+const clamp: CSSProperties = { ...narrow, display: "-webkit-box", WebkitBoxOrient: "vertical", WebkitLineClamp: 2, overflow: "hidden" };
+const repeatedName = [longName, longName, longName].join(" ");
+const data = [{ name: longName }];
+const columns = [
+  { accessorKey: "name", header: "Name", size: 128, cell: () => <DataTable.Cells.Text value={<bdi>{longName}</bdi>} /> },
+  { id: "avatar", accessorKey: "name", header: "Avatar", size: 128, cell: () => <DataTable.Cells.Avatar fallback="آ" primary={longName} /> },
+];
+
+function CutCases({ dir }: { dir: "ltr" | "rtl" }) {
+  const id = (name: string) => dir + "-" + name;
+  return (
+    <Stack dir={dir} gap="sm">
+      <Heading level={2}>{dir.toUpperCase()} truncation</Heading>
+      <Text id={id("short")} truncate style={narrow}>{longName}</Text>
+      <Text id={id("isolated-short")} truncate style={narrow}><bdi>{longName}</bdi></Text>
+      <CardDescription id={id("clamped")} style={clamp}>{repeatedName}</CardDescription>
+      <CardDescription id={id("clamped-bdi")} style={clamp}><bdi>{repeatedName}</bdi></CardDescription>
+      <Text id={id("english-short")} truncate style={narrow}>{longEnglish}</Text>
+      <Card style={narrow}>
+        <CardHeader><CardTitle id={id("card-cut")} style={{ ...cut, inlineSize: "100%" }}><bdi>{longName}</bdi></CardTitle></CardHeader>
+      </Card>
+      <div id={id("cell-cut")} style={{ inlineSize: "var(--vds-space-64)" }}>
+        <DataTable.Root data={data} columns={columns}>
+          <DataTable.ScrollArea><DataTable.Table><DataTable.Header /><DataTable.Body /></DataTable.Table></DataTable.ScrollArea>
+        </DataTable.Root>
+      </div>
+      <DropdownMenu dir={dir} open modal={false}>
+        <DropdownMenuTrigger asChild><Button aria-label="Truncated menu">Menu</Button></DropdownMenuTrigger>
+        <DropdownMenuContent style={narrow}>
+          <DropdownMenuItem id={id("menu-cut")}><bdi>{longName}</bdi></DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+      <Tabs dir={dir} defaultValue="cut">
+        <TabsList aria-label="Truncated tab"><TabsTrigger id={id("tab-cut")} value="cut" style={narrow}><bdi>{longName}</bdi></TabsTrigger></TabsList>
+      </Tabs>
+      <Select dir={dir} defaultValue="cut">
+        <SelectTrigger id={id("select-cut")} style={narrow} aria-label="Truncated selection"><SelectValue /></SelectTrigger>
+        <SelectContent><SelectItem value="cut"><bdi>{longName}</bdi></SelectItem></SelectContent>
+      </Select>
+      <Breadcrumb style={narrow}><BreadcrumbList><BreadcrumbItem><BreadcrumbPage id={id("crumb-cut")} style={narrow}><bdi>{longName}</bdi></BreadcrumbPage></BreadcrumbItem></BreadcrumbList></Breadcrumb>
+      <Input id={id("empty-input")} aria-label="Empty text field" />
+      <Text id={id("icon-row")} leftSection={<IconUser />}>{longName}</Text>
+      <Badge id={id("badge-row")}><IconUser />{longName}</Badge>
+    </Stack>
+  );
+}
 const root = createRoot(document.getElementById("root")!);
 
 flushSync(() => root.render(
@@ -49,9 +108,8 @@ flushSync(() => root.render(
       <Text id="arabic">اجتماع Q3.</Text>
       <Text id="hebrew">פגישה Q3.</Text>
       <Text id="full-name">{longName}</Text>
-      <Text id="short" truncate style={{ inlineSize: "var(--vds-space-32)" }}>{longName}</Text>
-      <Text id="isolated-short" truncate style={{ inlineSize: "var(--vds-space-32)" }}><bdi>{longName}</bdi></Text>
-      <div id="clamped" style={{ display: "-webkit-box", WebkitBoxOrient: "vertical", WebkitLineClamp: 2, overflow: "hidden", inlineSize: "var(--vds-space-32)" }}><Text>{longName} {longName} {longName}</Text></div>
+      <CutCases dir="ltr" />
+      <CutCases dir="rtl" />
       <Text id="mention">Hello <bdi>{longName}</bdi>.</Text>
       <Card>
         <CardHeader>
@@ -100,7 +158,7 @@ flushSync(() => root.render(
 ));
 
 const get = (id: string) => document.getElementById(id)!;
-const label = (id: string) => get(id).querySelector<HTMLElement>(".vds-bidi, .vds-control-text") ?? get(id);
+const label = (id: string) => get(id).querySelector<HTMLElement>(".vds-data-table-text-cell") ?? get(id).querySelector<HTMLElement>(".vds-bidi, .vds-control-text") ?? get(id);
 const checks: string[] = [];
 function check(ok: boolean, name: string) {
   checks.push(`${ok ? "PASS" : "FAIL"} ${name}`);
@@ -125,37 +183,79 @@ function aligned(id: string, side: "start" | "end" | "center") {
   if (side === "end") return Math.abs(ink.right - box.right) < 2;
   return Math.abs((ink.left + ink.right) - (box.left + box.right)) < 2;
 }
+function firstText(element: HTMLElement): Text {
+  const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+  let node: Node | null;
+  while ((node = walker.nextNode())) if (node.textContent?.trim()) return node as Text;
+  throw new Error("No text in " + element.id);
+}
+function checkCut(id: string, rtl: boolean, multiline = false, element = label(id)) {
+  const box = element.getBoundingClientRect();
+  const text = firstText(element);
+  const first = bounds(text, 0);
+  const rects = Array.from({ length: text.length }, (_, i) => bounds(text, i));
+  const onFirstLine = rects.filter(rect => Math.abs(rect.top - first.top) < 2);
+  const start = rtl ? first.right : first.left;
+  const readingStart = rtl ? Math.max(...onFirstLine.map(rect => rect.right)) : Math.min(...onFirstLine.map(rect => rect.left));
+  check(first.width > 0 && first.left >= box.left - 2 && first.right <= box.right + 2 &&
+    (first.top + first.bottom) / 2 >= box.top && (first.top + first.bottom) / 2 <= box.bottom && Math.abs(start - readingStart) < 2,
+    id + " keeps the first letter visible at the reading start");
+  if (multiline) {
+    check(element.scrollHeight > element.clientHeight || rects.some(rect => !rect.width || rect.top >= box.bottom - 2), id + " hides later lines");
+    check(new Set(rects.filter(rect => rect.width && rect.top < box.bottom - 2).map(rect => Math.round(rect.top))).size === 2, id + " shows two lines");
+    check(getComputedStyle(element).webkitLineClamp === "2", id + " clamps at two lines");
+  } else {
+    check(element.scrollWidth > element.clientWidth, id + " cuts an overflowing name");
+    check(Math.abs(start - (rtl ? box.right : box.left)) < 3, id + " starts at the reading edge of the cutting box");
+    check(getComputedStyle(element).textOverflow === "ellipsis", id + " requests an ellipsis");
+  }
+  check(!element.querySelector("bdi"), id + " has no nested implicit isolate");
+}
 async function run() {
   await document.fonts.ready;
-  await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+  await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+  await new Promise(resolve => setTimeout(resolve, 400));
   for (const id of ["start", "end", "center", "arabic", "hebrew", "card-title"]) {
-    check(getComputedStyle(label(id)).unicodeBidi === "plaintext", `${id} uses paragraph direction`);
+    check(getComputedStyle(label(id)).direction === "rtl", `${id} uses first-strong direction`);
     const text = label(id).firstChild!;
     check(text.nodeType === Node.TEXT_NODE && rtlOrder(text), `${id} places final punctuation at the reading end`);
   }
   check(aligned("start", "start"), "Persian text stays at page start");
   check(aligned("end", "end"), "Explicit end alignment stays at page end");
   check(aligned("center", "center"), "Center alignment stays centered");
-  for (const id of ["explicit", "nested-ltr", "nested-rtl"]) {
-    check(getComputedStyle(label(id)).unicodeBidi !== "plaintext", `${id} keeps its explicit direction`);
+  check(getComputedStyle(label("explicit")).direction === "ltr", "Explicit text direction wins");
+  for (const id of ["nested-ltr", "nested-rtl"]) {
+    check(getComputedStyle(label(id)).direction === "rtl", `${id} text chooses its own direction inside the layout`);
   }
   const before = bounds(label("english-explicit"));
   const after = bounds(label("english"));
   check(before.width === after.width && before.height === after.height &&
     before.left === after.left, "English text matches explicitly directed English geometry");
-  check(getComputedStyle(label("heading")).unicodeBidi === "plaintext", "Mixed-script heading uses paragraph direction");
+  check(getComputedStyle(label("heading")).direction === "rtl", "Mixed-script heading uses paragraph direction");
   const lines = [...label("lines").childNodes].filter(node => node.nodeType === Node.TEXT_NODE);
   check(lines.length === 3 && rtlOrder(lines[0]) &&
-    bounds(lines[1], 0).left < bounds(lines[1], lines[1].textContent!.length - 1).left &&
-    rtlOrder(lines[2]), "Separate paragraphs follow their own first strong letter");
-  for (const id of ["short", "isolated-short"]) {
-    check(getComputedStyle(label(id)).textOverflow === "ellipsis", `${id} draws ellipsis in the text box`);
-    check(bounds(label("full-name")).width > label(id).clientWidth, `${id} constrains the full name`);
+    bounds(lines[1], 0).left < bounds(lines[1], lines[1].textContent!.length - 2).left &&
+    rtlOrder(lines[2]), "Explicit line breaks keep readable script order");
+  for (const dir of ["ltr", "rtl"]) {
+    for (const name of ["short", "isolated-short", "card-cut", "cell-cut", "menu-cut", "tab-cut", "select-cut", "crumb-cut"]) checkCut(dir + "-" + name, true);
+    for (const name of ["clamped", "clamped-bdi"]) checkCut(dir + "-" + name, true, true);
+    checkCut(dir + "-english-short", false);
+    const avatarCell = get(dir + "-cell-cut").querySelector(".vds-data-table-avatar-cell")!;
+    checkCut(dir + "-avatar-cut", true, false, avatarCell.querySelector<HTMLElement>(".vds-data-table-avatar-cell-primary")!);
+    const avatar = avatarCell.querySelector(".vds-avatar")!.getBoundingClientRect();
+    const name = avatarCell.querySelector(".vds-data-table-avatar-cell-primary")!.getBoundingClientRect();
+    check(dir === "rtl" ? avatar.left >= name.right : avatar.right <= name.left, dir + " avatar stays at the layout start");
+    check(getComputedStyle(get(dir + "-empty-input")).direction === dir, dir + " empty field inherits page direction");
+    const icon = get(dir + "-icon-row").querySelector("svg")!.getBoundingClientRect();
+    const text = label(dir + "-icon-row").getBoundingClientRect();
+    check(dir === "rtl" ? icon.left >= text.right : icon.right <= text.left, dir + " icon stays at the layout start");
+    const badgeIcon = get(dir + "-badge-row").querySelector("svg")!.getBoundingClientRect();
+    const badgeText = label(dir + "-badge-row").getBoundingClientRect();
+    check(dir === "rtl" ? badgeIcon.left >= badgeText.right : badgeIcon.right <= badgeText.left, dir + " badge icon stays at the layout start");
   }
-  check(getComputedStyle(get("isolated-short").querySelector("bdi")!).unicodeBidi === "normal", "Sole implicit bdi participates in the truncating paragraph");
   check(getComputedStyle(get("mention").querySelector("bdi")!).unicodeBidi !== "normal", "An inline bdi remains isolated");
   for (const id of ["button", "checkbox-label", "tab", "radio", "select", "combobox", "table-start", "table-end"]) {
-    check(getComputedStyle(label(id)).unicodeBidi === "plaintext", `${id} uses package-owned paragraph direction`);
+    check(getComputedStyle(label(id)).direction === "rtl", `${id} uses package-owned first-strong direction`);
   }
   for (const id of ["input", "search", "textarea"]) {
     const field = get(id) as HTMLInputElement | HTMLTextAreaElement;

@@ -114,7 +114,7 @@ export function AlertTitle({ className, ref, ...props }: AlertTitleProps) {
     <h5
       ref={ref}
       className={cn("vds-alert-title vds-bidi", className)}
-      {...props}
+      {...props} dir={props.dir ?? "auto"}
     />
   );
 }
@@ -135,7 +135,7 @@ export function AlertDescription({
     <p
       ref={ref}
       className={cn("vds-alert-description vds-bidi", className)}
-      {...props}
+      {...props} dir={props.dir ?? "auto"}
     />
   );
 }

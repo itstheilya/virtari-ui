@@ -86,7 +86,7 @@ export function Avatar({
         alt={alt ?? fallback}
       />
       <AvatarPrimitive.Fallback className="vds-avatar-fallback">
-        <span className="vds-bidi">{fallback}</span>
+        <span dir={props.dir ?? "auto"} className="vds-bidi">{fallback}</span>
       </AvatarPrimitive.Fallback>
     </AvatarPrimitive.Root>
   );

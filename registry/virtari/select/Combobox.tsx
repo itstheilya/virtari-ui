@@ -1,5 +1,6 @@
 import { bidiText } from "../../lib/utils/bidiText";
 import { cn } from "../../lib/utils/cn";
+import { controlText } from "../../lib/utils/controlText";
 import { useComposedRefs } from "../../lib/utils/useComposedRefs";
 import { useFormReset } from "../../lib/utils/useFormReset";
 import { useTravelingHighlight } from "../../lib/utils/useTravelingHighlight";
@@ -285,6 +286,9 @@ export const ComboboxTrigger = forwardRef<HTMLDivElement, ComboboxTriggerProps>(
     }
   };
 
+  const selectedLabel = !multiple && selectedItems[0] && (renderValue ? renderValue(selectedItems[0]) : selectedItems[0].label);
+  const valueText = bidiText(selectedLabel);
+  const textValue = valueText !== selectedLabel || typeof valueText === "string" || typeof valueText === "number";
   const chipSize: ChipSize = size === "sm" || size === "xs" || size === "2xs" ? "sm" : "md";
 
   return (
@@ -312,7 +316,7 @@ export const ComboboxTrigger = forwardRef<HTMLDivElement, ComboboxTriggerProps>(
         <div className="vds-combobox-trigger-value">
           {multiple ? (
             selectedItems.length === 0 ? (
-              <span className="vds-combobox-trigger-placeholder vds-bidi">{bidiText(placeholder)}</span>
+              <span dir={props.dir ?? "auto"} className="vds-combobox-trigger-placeholder vds-bidi">{bidiText(placeholder)}</span>
             ) : (
               <ComboboxChipList
                 disabled={disabled}
@@ -325,11 +329,11 @@ export const ComboboxTrigger = forwardRef<HTMLDivElement, ComboboxTriggerProps>(
               />
             )
           ) : selectedItems[0] ? (
-            <span className="vds-combobox-trigger-label vds-bidi">
-              {bidiText(renderValue ? renderValue(selectedItems[0]) : selectedItems[0].label)}
+            <span dir={textValue ? props.dir ?? "auto" : undefined} className={cn("vds-combobox-trigger-label", textValue && "vds-bidi")}>
+              {textValue ? valueText : controlText(valueText, "vds-bidi", props.dir)}
             </span>
           ) : (
-            <span className="vds-combobox-trigger-placeholder vds-bidi">{bidiText(placeholder)}</span>
+            <span dir={props.dir ?? "auto"} className="vds-combobox-trigger-placeholder vds-bidi">{bidiText(placeholder)}</span>
           )}
         </div>
         <div className="vds-combobox-trigger-actions">
@@ -746,6 +750,8 @@ export const ComboboxItem = forwardRef<HTMLDivElement, ComboboxItemProps>(functi
     else if (row.bottom > viewport.bottom) scroller.scrollTop += (row.bottom - viewport.bottom) / scale;
   }, [highlighted, virtualized]);
 
+  const text = bidiText(children);
+  const textItem = text !== children || typeof text === "string" || typeof text === "number";
   return (
     <div
       ref={mergedRef}
@@ -774,7 +780,7 @@ export const ComboboxItem = forwardRef<HTMLDivElement, ComboboxItemProps>(functi
       }}
       {...props}
     >
-      <span className="vds-combobox-item-label vds-bidi">{bidiText(children)}</span>
+      <span dir={textItem ? props.dir ?? "auto" : undefined} className={cn("vds-combobox-item-label", textItem && "vds-bidi")}>{textItem ? text : controlText(text, "vds-bidi", props.dir)}</span>
       {selected ? (
         <span className="vds-combobox-item-indicator" aria-hidden="true">
           <IconCheck size={14} stroke={2} focusable={false} />
@@ -808,7 +814,7 @@ export const ComboboxGroup = forwardRef<HTMLDivElement, ComboboxGroupProps>(func
       className={cn("vds-combobox-group", className)}
       {...props}
     >
-      {heading ? <div id={headingId} className="vds-combobox-group-heading vds-bidi">{heading}</div> : null}
+      {heading ? <div id={headingId} dir={props.dir ?? "auto"} className="vds-combobox-group-heading vds-bidi">{heading}</div> : null}
       {children}
     </div>
   );
@@ -834,7 +840,7 @@ export const ComboboxEmpty = forwardRef<HTMLDivElement, ComboboxEmptyProps>(func
       ref={ref}
       role="presentation"
       className={cn("vds-combobox-empty vds-bidi", className)}
-      {...props}
+      {...props} dir={props.dir ?? "auto"}
     >
       {children ?? emptyMessage}
     </div>
@@ -865,7 +871,7 @@ export const ComboboxLoading = forwardRef<HTMLDivElement, ComboboxLoadingProps>(
       {...props}
     >
       <Spinner className="vds-combobox-loading-spinner" size="xs" color="current" aria-hidden />
-      <span className="vds-bidi">{children ?? "Loading…"}</span>
+      <span dir={props.dir ?? "auto"} className="vds-bidi">{children ?? "Loading…"}</span>
     </div>
   );
 });

@@ -116,7 +116,7 @@ export function ChartFrame({
       {card?.view === "table" ? (
         <ChartTable {...table} height={height} />
       ) : (
-        <div className="vds-chart-plot" dir="ltr" data-vds-dir="" data-direction={rtl ? "rtl" : "ltr"} style={{ blockSize: height }}>
+        <div className="vds-chart-plot" dir="ltr" data-direction={rtl ? "rtl" : "ltr"} style={{ blockSize: height }}>
           {children({
             rtl, format: formatter, height, visible, focus, setFocus, setActive,
             dim: (key) => focus !== null && focus !== key,
@@ -151,7 +151,7 @@ function ChartLegend({ items, hidden, focus, onFocusChange, onToggle, marker }: 
               style={{ "--_series": seriesColor(item, index) } as CSSProperties}
               aria-hidden="true"
             />
-            <span className="vds-chart-legend-label vds-bidi">{seriesLabel(item)}</span>
+            <span dir="auto" className="vds-chart-legend-label vds-bidi">{seriesLabel(item)}</span>
             {item.value !== undefined && <span className="vds-chart-legend-value">{item.value}</span>}
           </>
         );

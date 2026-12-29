@@ -43,6 +43,7 @@ export function RadioField({
     "aria-describedby": ariaDescribedBy, ...restRadioProps } = radioProps;
 
   const { className: labelClassName, ...restLabelProps } = labelProps ?? {};
+  const dir = labelProps?.dir ?? radioProps.dir ?? "auto";
 
   return (
     <label
@@ -68,10 +69,10 @@ export function RadioField({
       />
       <span className="vds-radio-field-text">
         <span className="vds-radio-field-main">
-          <span id={labelId} className="vds-radio-field-label vds-bidi">{label}</span>
+          <span id={labelId} dir={dir} className="vds-radio-field-label vds-bidi">{label}</span>
         </span>
         {description ? (
-          <span id={descriptionId} className="vds-radio-field-description vds-bidi">{description}</span>
+          <span id={descriptionId} dir={dir} className="vds-radio-field-description vds-bidi">{description}</span>
         ) : null}
       </span>
     </label>

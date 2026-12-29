@@ -31,7 +31,7 @@ export function CopyableCell({
 }: CopyableCellProps) {
   return (
     <span className={cn("vds-data-table-copyable-cell", className)}>
-      <span className="vds-data-table-copyable-cell-content vds-bidi">{bidiText(children)}</span>
+      <span dir="auto" className="vds-data-table-copyable-cell-content vds-bidi">{bidiText(children)}</span>
       <CopyButton
         text={copyText ?? extractText(children)}
         copyButtonSize="2xs"

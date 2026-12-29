@@ -71,7 +71,6 @@ type MenuRootContextValue = {
   onClose(): void;
   isUsingKeyboardRef: React.RefObject<boolean>;
   dir: Direction;
-  explicitDir: boolean;
   modal: boolean;
 };
 
@@ -124,7 +123,6 @@ const Menu: React.FC<MenuProps> = (props: ScopedProps<MenuProps>) => {
           onClose={React.useCallback(() => handleOpenChange(false), [handleOpenChange])}
           isUsingKeyboardRef={isUsingKeyboardRef}
           dir={direction}
-          explicitDir={dir !== undefined}
           modal={modal}
         >
           {children}
@@ -507,7 +505,6 @@ const MenuContentImpl = React.forwardRef<MenuContentImplElement, MenuContentImpl
                   data-state={getOpenState(context.open)}
                   data-vds-menu-content=""
                   dir={rootContext.dir}
-                  data-vds-dir={rootContext.explicitDir ? undefined : ""}
                   {...popperScope}
                   {...contentProps}
                   ref={composedRefs}

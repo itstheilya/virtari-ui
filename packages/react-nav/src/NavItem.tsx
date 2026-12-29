@@ -54,7 +54,7 @@ export interface NavLabelProps extends HTMLAttributes<HTMLSpanElement> {
 
 export function NavLabel({ className, ref, children, ...rest }: NavLabelProps) {
   return (
-    <span ref={ref} className={cn("vds-nav__label", "vds-control-text", className)} {...rest}>{bidiText(children)}</span>
+    <span ref={ref} className={cn("vds-nav__label", "vds-control-text", className)} {...rest} dir={rest.dir ?? "auto"}>{bidiText(children)}</span>
   );
 }
 

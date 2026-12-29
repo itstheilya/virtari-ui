@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { bidiText } from "../../lib/utils/bidiText";
 import { cn } from "../../lib/utils/cn";
 import { controlText } from "../../lib/utils/controlText";
 import { useComposedRefs } from "../../lib/utils/useComposedRefs";
@@ -55,7 +56,6 @@ export function SegmentedControl({
     <RadioGroupPrimitive.Root
       ref={composedRef}
       dir={direction}
-      data-vds-dir={dir === undefined ? "" : undefined}
       orientation={orientation}
       disabled={disabled}
       data-full-width={fullWidth ? "true" : undefined}
@@ -110,7 +110,7 @@ export function SegmentedControlItem({
             {icon}
           </span>
         )}
-        {controlText(children)}
+        {controlText(bidiText(children, "vds-control-text", props.dir), undefined, props.dir)}
       </span>
     </RadioGroupPrimitive.Item>
   );

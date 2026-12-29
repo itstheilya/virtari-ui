@@ -1494,7 +1494,7 @@ export const DrawerTitle = forwardRef<
     <DialogPrimitive.Title
       ref={forwardedRef}
       className={cn("vds-drawer-title vds-bidi", className)}
-      {...props}
+      {...props} dir={props.dir ?? "auto"}
     />
   );
 });
@@ -1510,7 +1510,7 @@ export const DrawerDescription = forwardRef<
     <DialogPrimitive.Description
       ref={forwardedRef}
       className={cn("vds-drawer-description vds-bidi", className)}
-      {...props}
+      {...props} dir={props.dir ?? "auto"}
     />
   );
 });

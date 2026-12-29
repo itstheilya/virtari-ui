@@ -57,7 +57,7 @@ export function EmptyStateIcon({ className, children, ref, ...props }: EmptyStat
 
 export function EmptyStateTitle({ className, children, ref, ...props }: EmptyStateTitleProps) {
   return (
-    <h3 ref={ref} className={cn("vds-empty-state-title vds-bidi", className)} {...props}>
+    <h3 ref={ref} className={cn("vds-empty-state-title vds-bidi", className)} {...props} dir={props.dir ?? "auto"}>
       {children}
     </h3>
   );
@@ -65,7 +65,7 @@ export function EmptyStateTitle({ className, children, ref, ...props }: EmptySta
 
 export function EmptyStateDescription({ className, children, ref, ...props }: EmptyStateDescriptionProps) {
   return (
-    <p ref={ref} className={cn("vds-empty-state-description vds-bidi", className)} {...props}>
+    <p ref={ref} className={cn("vds-empty-state-description vds-bidi", className)} {...props} dir={props.dir ?? "auto"}>
       {children}
     </p>
   );

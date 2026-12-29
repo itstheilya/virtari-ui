@@ -30,7 +30,6 @@ export function PillRadio({
     <RadioGroupPrimitive.Root
       ref={composedRef}
       dir={direction}
-      data-vds-dir={dir === undefined ? "" : undefined}
       orientation={orientation}
       disabled={disabled}
       aria-invalid={error || undefined}
@@ -60,7 +59,7 @@ export function PillRadioItem({
       className={cn("vds-pill-radio-item", className)}
       {...props}
     >
-      {controlText(children, "vds-bidi")}
+      {controlText(children, "vds-bidi", props.dir)}
     </RadioGroupPrimitive.Item>
   );
 }

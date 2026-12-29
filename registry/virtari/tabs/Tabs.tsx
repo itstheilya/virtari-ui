@@ -1,3 +1,4 @@
+import { bidiText } from "../../lib/utils/bidiText";
 import { cn } from "../../lib/utils/cn";
 import { controlText } from "../../lib/utils/controlText";
 import { useDirection } from "../../lib/utils/useDirection";
@@ -167,7 +168,7 @@ export function TabsTrigger({
       className={cn("vds-tabs-trigger", className)}
       {...props}
     >
-      <span className="vds-tabs-trigger-content">{controlText(children)}</span>
+      <span className="vds-tabs-trigger-content">{controlText(bidiText(children, "vds-control-text", props.dir), undefined, props.dir)}</span>
     </TabsPrimitive.Trigger>
   );
 }

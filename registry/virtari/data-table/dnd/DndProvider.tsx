@@ -353,7 +353,7 @@ function DragGhost({ data }: { data: DragData }) {
   const count = heldRows(table, data.id).length;
   return (
     <Card size="sm" className="vds-data-table-drag-ghost" data-stacked={count > 1 ? "" : undefined}>
-      <span className="vds-data-table-drag-ghost-title vds-bidi">
+      <span dir="auto" className="vds-data-table-drag-ghost-title vds-bidi">
         {cell ? flexRender(cell.column.columnDef.cell, cell.getContext()) : row.id}
       </span>
       {count > 1 && (

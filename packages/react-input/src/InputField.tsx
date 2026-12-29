@@ -174,7 +174,7 @@ export const InputField = forwardRef<HTMLInputElement, InputFieldProps>(function
           >
             <span className="vds-input-field-strength-fill" />
           </div>
-          <span className="vds-input-field-strength-label vds-bidi">
+          <span dir={props.dir ?? "auto"} className="vds-input-field-strength-label vds-bidi">
             {strengthFormatter(strengthScore, currentValue)}
           </span>
         </div>

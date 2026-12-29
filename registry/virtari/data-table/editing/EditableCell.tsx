@@ -3,6 +3,7 @@ import type { TdHTMLAttributes } from "react";
 import type { Cell, Column } from "@tanstack/react-table";
 import { flexRender } from "@tanstack/react-table";
 import { bidiText } from "../../../lib/utils/bidiText";
+import { controlText } from "../../../lib/utils/controlText";
 import { cn } from "../../../lib/utils/cn";
 import { useComposedRefs } from "../../../lib/utils/useComposedRefs";
 
@@ -93,8 +94,8 @@ export const EditableCell = forwardRef<HTMLTableCellElement, EditableCellProps>(
             onCancel={edit.cancel}
           />
         ) : (
-          <span className="vds-data-table-cell-content vds-bidi">
-            {bidiText(flexRender(column.columnDef.cell, cell.getContext()))}
+          <span className="vds-data-table-cell-content">
+            {controlText(bidiText(column.columnDef.cell === table.options.defaultColumn?.cell ? cell.renderValue()?.toString() : flexRender(column.columnDef.cell, cell.getContext()), "vds-bidi", props.dir), "vds-bidi", props.dir)}
           </span>
         )}
       </td>

@@ -77,7 +77,7 @@ export function ChartCard({
               ) : (
                 <>
                   {change !== undefined && <ChartDelta change={change} lowerIsBetter={lowerIsBetter} locale={locale} />}
-                  {caption && <span className="vds-chart-caption vds-bidi">{caption}</span>}
+                  {caption && <span dir="auto" className="vds-chart-caption vds-bidi">{caption}</span>}
                 </>
               )}
             </div>

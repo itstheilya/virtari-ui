@@ -101,7 +101,7 @@ export const BottomNavItem = forwardRef<HTMLElement, BottomNavItemProps>(
           {renderedBadge}
         </span>
         {label != null && (
-          <span className="vds-bottom-nav__label vds-bidi">{bidiText(label)}</span>
+          <span dir={rest.dir ?? "auto"} className="vds-bottom-nav__label vds-bidi">{bidiText(label)}</span>
         )}
         {children}
       </span>

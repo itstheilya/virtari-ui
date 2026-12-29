@@ -74,7 +74,7 @@ export function CheckboxGroup({
           <div className="vds-checkbox-group-header">
             {label && (
               <span id={labelId} className="vds-checkbox-group-label">
-                {controlText(label, "vds-bidi")}
+                {controlText(label, "vds-bidi", rest.dir)}
                 {required ? (
                   <span
                     aria-hidden="true"
@@ -88,7 +88,7 @@ export function CheckboxGroup({
             {description && (
               <span
                 id={descriptionId}
-                className="vds-checkbox-group-description vds-bidi"
+                dir={rest.dir ?? "auto"} className="vds-checkbox-group-description vds-bidi"
               >
                 {description}
               </span>
@@ -113,7 +113,7 @@ export function CheckboxGroup({
               focusable={false}
               className="vds-checkbox-group-error-icon"
             />
-            <span className="vds-bidi">{error}</span>
+            <span dir={rest.dir ?? "auto"} className="vds-bidi">{error}</span>
           </span>
         </p>
       </div>

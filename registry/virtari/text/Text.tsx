@@ -76,7 +76,7 @@ export function Text({
       data-sections={sections ? "" : undefined}
       {...props}
     >
-      {children == null && !sections ? children : withSections("vds-text", children, asChild, leftSection, rightSection, !sections && as === "div")}
+      {children == null && !sections ? children : withSections("vds-text", children, asChild, leftSection, rightSection, !sections && as === "div", props.dir)}
     </Comp>
   );
 }

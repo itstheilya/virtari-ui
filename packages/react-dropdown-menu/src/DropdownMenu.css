@@ -158,6 +158,13 @@
     block-size: var(--vds-icon-beside-sm, 1.25rem);
   }
 
+  .vds-dropdown-menu-item > .vds-bidi {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
   .vds-dropdown-menu-sub-chevron {
     flex: none;
     margin-inline-start: auto;

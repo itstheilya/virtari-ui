@@ -26,7 +26,11 @@ export function Select({ dir, ...props }: SelectProps) {
 }
 
 export const SelectGroup = SelectPrimitive.Group;
-export const SelectValue = SelectPrimitive.Value;
+export const SelectValue = forwardRef<ComponentRef<typeof SelectPrimitive.Value>, React.ComponentPropsWithoutRef<typeof SelectPrimitive.Value>>(
+  function SelectValue({ children, placeholder, ...props }, ref) {
+    return <SelectPrimitive.Value {...props} ref={ref} placeholder={bidiText(placeholder)}>{bidiText(children)}</SelectPrimitive.Value>;
+  },
+);
 
 /* ── Shared types ── */
 export type SelectSize = "2xs" | "xs" | "sm" | "md" | "lg" | "xl" | "2xl";
@@ -159,7 +163,7 @@ export const SelectItem = forwardRef<ComponentRef<typeof SelectPrimitive.Item>, 
       className={cn("vds-select-item", className)}
       {...props}
     >
-      <SelectPrimitive.ItemText>{bidiText(children)}</SelectPrimitive.ItemText>
+      <SelectPrimitive.ItemText dir={props.dir ?? "auto"}>{bidiText(children)}</SelectPrimitive.ItemText>
       <SelectPrimitive.ItemIndicator className="vds-select-item-indicator">
         <IconCheck size={12} stroke={2} aria-hidden focusable={false} />
       </SelectPrimitive.ItemIndicator>
@@ -178,7 +182,8 @@ export const SelectLabel = forwardRef<ComponentRef<typeof SelectPrimitive.Label>
     <SelectPrimitive.Label
       ref={ref}
       className={cn("vds-select-label vds-bidi", className)}
-      {...props}
+      {...props} dir={props.dir ?? "auto"}
+      children={bidiText(props.children)}
     />
   );
 });
@@ -214,7 +219,7 @@ export function SelectEmpty({ className, children, ref, ...props }: SelectEmptyP
       ref={ref}
       role="presentation"
       className={cn("vds-select-empty vds-bidi", className)}
-      {...props}
+      {...props} dir={props.dir ?? "auto"}
     >
       {children}
     </div>

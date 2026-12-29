@@ -77,7 +77,7 @@ Use CSS entry points only if they appear in this map. Foundation CSS packages ex
 Source: `packages/utils/src/bidiText.ts`
 
 ```tsx
-export function bidiText(children: ReactNode): ReactNode;
+export function bidiText(children: ReactNode, className?: string, dir = "auto"): ReactNode;
 ```
 
 Source: `packages/utils/src/cn.ts`
@@ -89,7 +89,7 @@ export function cn(...classes: (string | undefined | null | false)[]): string;
 Source: `packages/utils/src/controlText.ts`
 
 ```tsx
-export function controlText(children: ReactNode, className = "vds-control-text"): ReactNode;
+export function controlText(children: ReactNode, className = "vds-control-text", dir = "auto"): ReactNode;
 ```
 
 Source: `packages/utils/src/dragSelection.ts`

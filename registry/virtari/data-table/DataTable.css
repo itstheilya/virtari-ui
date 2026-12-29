@@ -244,6 +244,12 @@
     white-space: nowrap;
   }
 
+  .vds-data-table-cell-content > .vds-bidi {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
   /* Empty cell — stretches across all columns. */
   .vds-data-table-empty-cell {
     inline-size: auto;
@@ -1493,6 +1499,7 @@
   /* ───── Cell primitives ────────────────────────────────────── */
   .vds-data-table-avatar-cell {
     display: inline-flex;
+    max-inline-size: 100%;
     align-items: center;
     gap: var(--vds-space-2, 0.5rem);
     min-inline-size: 0;

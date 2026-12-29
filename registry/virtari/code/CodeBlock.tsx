@@ -175,7 +175,7 @@ export function CodeBlock({
         />}
       </div>
 
-      {caption && <div className="vds-code-caption vds-bidi">{caption}</div>}
+      {caption && <div dir={props.dir ?? "auto"} className="vds-code-caption vds-bidi">{caption}</div>}
     </div>
   );
 }

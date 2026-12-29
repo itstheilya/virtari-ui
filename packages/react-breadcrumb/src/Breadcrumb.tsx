@@ -14,7 +14,7 @@ import {
   type RefObject,
 } from "react";
 import { Slot } from "@virtari-packages/primitives/slot";
-import { cn, prefersReducedMotion, useComposedRefs } from "@virtari-packages/utils";
+import { bidiText, cn, prefersReducedMotion, useComposedRefs } from "@virtari-packages/utils";
 import {
   IconChevronRight,
   IconPointFilled,
@@ -255,7 +255,7 @@ export function BreadcrumbLink({
   ...props
 }: BreadcrumbLinkProps) {
   if (asChild && isValidElement(children)) {
-    const child = children as ReactElement<{ children?: ReactNode }>;
+    const child = children as ReactElement<{ children?: ReactNode; dir?: string }>;
     return (
       <Slot
         ref={ref}
@@ -265,7 +265,7 @@ export function BreadcrumbLink({
         {cloneElement(
           child,
           undefined,
-          renderBreadcrumbInlineContent(child.props.children),
+          renderBreadcrumbInlineContent(child.props.children, child.props.dir ?? props.dir),
         )}
       </Slot>
     );
@@ -277,7 +277,7 @@ export function BreadcrumbLink({
       className={cn("vds-breadcrumb__link", className)}
       {...props}
     >
-      {renderBreadcrumbInlineContent(children)}
+      {renderBreadcrumbInlineContent(children, props.dir)}
     </a>
   );
 }
@@ -302,7 +302,7 @@ export function BreadcrumbPage({
       className={cn("vds-breadcrumb__page", className)}
       {...props}
     >
-      {renderBreadcrumbInlineContent(children)}
+      {renderBreadcrumbInlineContent(children, props.dir)}
     </span>
   );
 }
@@ -442,14 +442,11 @@ export function BreadcrumbHome({
   );
 }
 
-function renderBreadcrumbInlineContent(children: ReactNode) {
+function renderBreadcrumbInlineContent(children: ReactNode, dir = "auto") {
   const nodes = flattenBreadcrumbChildren(children);
   const leadingIcon =
     nodes.length > 0 && isBreadcrumbLeadingIcon(nodes[0]) ? nodes[0] : null;
   const labelNodes = leadingIcon ? nodes.slice(1) : nodes;
-  const label = labelNodes[0];
-  const text = labelNodes.length === 1 && isValidElement<React.HTMLAttributes<HTMLElement>>(label) && label.type === "bdi"
-    ? cloneElement(label, { className: cn(label.props.className, "vds-bidi-whole") }) : labelNodes;
 
   return (
     <span
@@ -460,7 +457,7 @@ function renderBreadcrumbInlineContent(children: ReactNode) {
         <span className="vds-breadcrumb__icon">{leadingIcon}</span>
       ) : null}
       {labelNodes.length ? (
-        <span className="vds-breadcrumb__label vds-bidi">{text}</span>
+        <span dir={dir} className="vds-breadcrumb__label vds-bidi">{bidiText(labelNodes)}</span>
       ) : null}
     </span>
   );

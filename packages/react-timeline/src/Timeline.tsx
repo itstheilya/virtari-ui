@@ -215,7 +215,7 @@ export function TimelineOppositeContent({
       className={cn("vds-timeline-opposite", className)}
       {...props}
     >
-      {controlText(children, "vds-bidi")}
+      {controlText(children, "vds-bidi", props.dir)}
     </div>
   );
 }
@@ -253,7 +253,7 @@ export function TimelineTitle({
   ...props
 }: TimelineTitleProps) {
   return (
-    <h3 ref={ref} className={cn("vds-timeline-title vds-bidi", className)} {...props}>
+    <h3 ref={ref} className={cn("vds-timeline-title vds-bidi", className)} {...props} dir={props.dir ?? "auto"}>
       {children}
     </h3>
   );
@@ -269,7 +269,7 @@ export function TimelineDescription({
     <p
       ref={ref}
       className={cn("vds-timeline-description vds-bidi", className)}
-      {...props}
+      {...props} dir={props.dir ?? "auto"}
     >
       {children}
     </p>
@@ -316,7 +316,7 @@ export function TimelineBadge({
       data-tone={tone}
       {...props}
     >
-      {controlText(children, "vds-bidi")}
+      {controlText(children, "vds-bidi", props.dir)}
     </span>
   );
 }

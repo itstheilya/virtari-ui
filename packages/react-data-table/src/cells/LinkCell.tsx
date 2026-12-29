@@ -20,7 +20,7 @@ export function LinkCell({
       target={external ? "_blank" : target}
       rel={external ? "noopener noreferrer" : rel}
       className={cn("vds-data-table-link-cell vds-bidi", className)}
-      {...props}
+      {...props} dir={props.dir ?? "auto"}
     >
       {bidiText(children)}
     </a>

@@ -158,6 +158,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
   const resolvedVariant = variant === "destructive" ? "solid" : variant;
   const slotChild = asChild && isValidElement<React.HTMLAttributes<HTMLElement> & { disabled?: boolean }>(children) ? children : null;
   const contentChildren = slotChild ? slotChild.props.children : children;
+  const textDir = slotChild?.props.dir ?? props.dir;
   const hasAccessibleName = Boolean(props['aria-label'] || props['aria-labelledby'] || slotChild?.props['aria-label'] || slotChild?.props['aria-labelledby']);
   const hasTextContent = hasReadableText(contentChildren, hasAccessibleName && Children.count(contentChildren) === 1);
   const hasBareVisualChild = Children.toArray(contentChildren).length > 0 && !hasTextContent;
@@ -200,8 +201,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
         {label != null ? (
           <span ref={labelRef} className="vds-button-label">
             {text !== null
-              ? text.trim() && <span className="vds-control-text"><LiquidSwap>{text}</LiquidSwap></span>
-              : controlText(label)}
+              ? text.trim() && <span dir={textDir ?? "auto"} className="vds-control-text"><LiquidSwap>{text}</LiquidSwap></span>
+              : controlText(label, undefined, textDir)}
           </span>
         ) : null}
         {rightSection && (

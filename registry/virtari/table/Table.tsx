@@ -1,5 +1,6 @@
 import { bidiText } from "../../lib/utils/bidiText";
 import { cn } from "../../lib/utils/cn";
+import { controlText } from "../../lib/utils/controlText";
 import { useComposedRefs } from "../../lib/utils/useComposedRefs";
 import { bindListMotion } from "../../lib/utils/listMotion";
 import {
@@ -351,7 +352,7 @@ export function TableHead({
       onKeyDown={handleKeyDown}
       {...props}
     >
-      {numeric || children == null ? children : <span className="vds-bidi">{bidiText(children)}</span>}
+      {numeric || children == null ? children : <span dir={props.dir ?? "auto"} className="vds-bidi">{bidiText(children)}</span>}
       {sortable && (
         <span className="vds-table__sort-indicator" aria-hidden="true">
           {sortIndicator ?? defaultSortIndicator}
@@ -388,6 +389,8 @@ export function TableCell({
   children,
   ...props
 }: TableCellProps) {
+  const text = bidiText(children);
+  const textCell = text !== children || typeof text === "string" || typeof text === "number";
   return (
     <td
       ref={ref}
@@ -398,7 +401,7 @@ export function TableCell({
       data-sticky={sticky}
       {...props}
     >
-      {numeric || children == null ? children : <div className="vds-bidi">{bidiText(children)}</div>}
+      {numeric || children == null ? children : <div dir={textCell ? props.dir ?? "auto" : undefined} className={textCell ? "vds-bidi" : undefined}>{textCell ? text : controlText(text, "vds-bidi", props.dir)}</div>}
     </td>
   );
 }
@@ -425,7 +428,7 @@ export function TableCaption({ className, ref, children, ...props }: TableCaptio
       className={cn("vds-table__caption", className)}
       {...props}
     >
-      {children == null ? children : <span className="vds-bidi">{bidiText(children)}</span>}
+      {children == null ? children : <span dir={props.dir ?? "auto"} className="vds-bidi">{bidiText(children)}</span>}
     </caption>
   );
 }

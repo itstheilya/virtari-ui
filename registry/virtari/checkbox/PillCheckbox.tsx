@@ -99,7 +99,7 @@ export function PillCheckboxItem({
         <IconCheck className="vds-pill-checkbox-check" size={14} stroke={2.5} />
         <IconMinus className="vds-pill-checkbox-mixed" size={14} stroke={2.5} />
       </CheckboxPrimitive.Indicator>
-      <span className="vds-pill-checkbox-label vds-bidi">{children}</span>
+      <span dir={props.dir ?? "auto"} className="vds-pill-checkbox-label vds-bidi">{children}</span>
     </CheckboxPrimitive.Root>
   );
 }

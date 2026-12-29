@@ -107,7 +107,7 @@ export function NavGroup({
           {label}
         </span>
       ) : (
-        <span id={id} className="vds-nav__group-label vds-bidi">
+        <span id={id} dir={rest.dir ?? "auto"} className="vds-nav__group-label vds-bidi">
           {label}
         </span>
       )}

@@ -44,7 +44,7 @@ export function Toggle({
       }}
       {...props}
     >
-      {asChild ? children : controlText(children)}
+      {asChild ? children : controlText(children, undefined, props.dir)}
     </TogglePrimitive.Root>
   );
 }

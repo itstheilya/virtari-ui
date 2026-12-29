@@ -6,19 +6,15 @@ Branch `codex/words-direction`. Scope is the React/web packages.
 
 A consumer had to reach into Virtari's internals to read Persian names and mixed-script descriptions on an English page. Their punctuation could appear at the wrong reading end and a constrained name could lose its beginning.
 
-The package-owned text boxes now use the shared core rule in `packages/core/src/base.css`. Existing `vds-control-text` boxes automatically participate. Other package-owned text leaves opt in with the internal `vds-bidi` class. Ordinary editable values use the internal `vds-bidi-field` class.
+The follow-up review found that the original CSS plaintext approach could cut the reading beginning off a Persian name in Safari and paint missing or misplaced ellipses in Firefox and multiline Chrome. The package-owned text boxes now carry `dir="auto"`, including spans created by `controlText`. Core uses `text-align: -webkit-match-parent` followed by `text-align: match-parent` so that inherited logical alignment follows the layout direction. The direction of each text box follows the first strong letter in LTR and RTL layouts. An explicit direction on its owning component takes precedence. A layout scope continues to control its part order and keyboard behavior. Separate text elements provide independently directed paragraphs.
 
-`unicode-bidi: plaintext` determines each paragraph's base direction from its first strong letter, following the Unicode bidirectional algorithm. `text-align: match-parent` resolves a parent's logical start and end against the parent's layout direction before the paragraph's reading direction is calculated. Text and Heading use their existing label part inside the aligned outer element, including start, end, center and justify alignment. Table cells retain their native alignment and numeric body cells retain their normal formatting. Direction on the surrounding layout, including icon slots, logical padding, and keyboard navigation, stays separate from the direction of the words.
+Text and Heading retain their inner label and the aligned outer host. A sole implicit `bdi` is unwrapped by `bidiText`; its additional props and ref are preserved on a span. Isolates among other words and those with an explicit dir remain intact. Select normalizes value, placeholder and item text before the selected item is portalled. Breadcrumb uses the shared helper. The actual truncating text box owns direction and the ellipsis, including a two-line clamp on that box. A cutting control that uses controlText can request the bidiText helper to return the normalized isolate in its existing text class.
 
-A root LTR document is the default page layout. Explicit nested `dir` scopes (including LTR, RTL and auto), an explicit direction on the text element, and RTL pages retain their native direction. Some primitives already emit a resolved `dir` for navigation or positioning. Their internal `data-vds-dir` marker distinguishes an automatically resolved layout direction from a caller's explicit direction.
+The Command label flex row, Badge label when it contains icon/text parts, generic DataTable body/editing/footer cells, Table body cell, rich Field metadata and Tooltip content keep composed parts in the inherited layout direction. Direct text gets an inner text span, and DataTable's default cell renderer supplies a text span. Custom Combobox trigger values and item layouts, including LanguagePicker flags and names, retain inherited layout direction. Checkbox, radio, field, breadcrumb and tab icon or required-marker wrappers retain their existing layout direction. Arbitrary consumer-rendered layouts must supply their own text leaves.
 
-A sole implicit `bdi` is marked by the shared `bidiText` helper so the containing truncating paragraph can see its strong text. Explicit direction on a bdi still takes precedence. Bidi isolates embedded among other words retain their isolation. The existing label box draws the ellipsis. The DataTable link cell also has a constrained inline-block text box so it can draw its own ellipsis. Text's label box participates in surrounding multiline clamping. Preserved line breaks and separate paragraphs determine their own direction, while soft wraps remain within the same paragraph.
+Input, Textarea, Command, Combobox search and tag drafts retain their original native field behavior. Free-text values in default LTR scopes still use the existing plaintext rule to preserve empty-field alignment in RTL. Explicit scopes and specialized values are preserved. Generated layout direction markers remain only on general layout or portal boundaries capable of containing these fields. Code, numeric values, date/time segments and telephone values retain their own formatting.
 
-Input and Textarea retain the native value, ref, events and selection model. Plain text and search values use first-strong direction and logical start alignment. Specialized native types, structured input modes and autocomplete purposes keep their original direction. Password reveal also retains the password field's original direction. Code, numeric values, date/time segments, telephone values and the rich editor's content retain their existing rendering paths.
-
-The feature check for `match-parent`, standard or with the `-webkit-` prefix that Chromium needs, and the `:dir(ltr)` selector let browsers without the support keep their previous rendering. There are no physical text-align declarations or rule exceptions in the change.
-
-`apps/docs/tests/text-direction-quality.html` passes 51 of 51 checks in Chromium 153. Safari and Firefox are not checked. One known limit: in a box cut after several lines, Chromium paints the ellipsis of a right-to-left last line outside the box when that line is shorter than the box.
+The supplied Chromium and WebKit measurements establish the intended single-line and two-line pattern. Browser execution of the revised fixture is pending. The geometry assertions measure the first glyph within the clipping box at its reading start; the painted ellipsis itself requires visual inspection.
 
 ## Package audit
 
@@ -26,7 +22,7 @@ All 86 directories under `packages/` were considered. 46 packages have source ch
 
 | Package source changed | Reason |
 | --- | --- |
-| core, utils, primitives | Shared paragraph direction, opt-in label/field boxes, sole bdi handling, and distinction between automatic layout dir and explicit dir in tab, radio, select, scroll and menu primitives. |
+| core, utils, primitives | Shared text-box direction, sole bdi unwrapping and the field-only distinction between automatic and explicit layout dir. |
 | react-text, react-table | Aligned typography and table content own reading direction. Truncation uses the actual text box. |
 | react-input, react-textarea, react-fieldset, react-label | Free-text field direction, label and description direction, password/structured-value preservation. |
 | react-select | Select value/item text, combobox trigger/item/group labels and search input. Combobox is part of this package. |
@@ -44,7 +40,7 @@ All 86 directories under `packages/` were considered. 46 packages have source ch
 
 | Package source unchanged | Reason |
 | --- | --- |
-| react-button, react-badge, react-copy-button, react-toggle | Their existing controlText boxes receive the core behavior. |
+| react-button, react-badge, react-copy-button, react-toggle | Their existing control text boxes receive automatic direction (Button, Badge, CopyButton and Toggle also have follow-up source changes). |
 | react-button-group, react-collapsible, react-form, react-header, react-layout, react-popover, react-sidebar, react-skeleton | General composition/layout or status containers. Their actual text/control parts provide direction. |
 | react-flow, react-color-picker | Compose existing text/Badge/control parts, or render specialized visual/value interfaces. |
 | react-language-picker | Existing language-specific bdi, dir and name typography already owns its direction. |
@@ -56,10 +52,19 @@ All 86 directories under `packages/` were considered. 46 packages have source ch
 
 The `native/` packages and native skills have no source changes or generated changes. No new component, external dependency, color, size or design token was introduced. Package-owned bug repair is the component-decisions ladder step.
 
-## Regression evidence
+## Follow-up regression evidence
+
+- The direction and component reuse unit tests passed (10 of 10) with the in-process Node test runner. The reuse scan passed for all 81 listed files, and Virtari check passed on the revised fixture with zero findings and zero exceptions. The direct TypeScript compiler check over web package sources and the fixture, with workspace imports mapped to their source exports, completed with zero diagnostics.
+- The browser fixture includes LTR and RTL truncation specimens for Persian and English, Card title and description, DataTable text and avatar cells, DropdownMenu, Tabs, the portalled Select value, breadcrumb, text and Badge icon rows, and empty fields. Browser painting, the ellipsis itself, and exact English geometry are pending review.
+- The source registry size calculation ran in memory using the registry generator's output and the existing source-byte budget, skipping source generators because their committed inputs already exist. The remaining overages in bytes are alert 49, badge 160, bottom-nav 505, breadcrumb 939, card 710, dropdown-menu 1240, fieldset 395, pagination 1173, segmented-control 469, select 1873, table 1140, timeline 14 and tree-view 452. JS/CSS gzip sizes were not measured. The budget file and generated files were left for the person's regeneration.
+- Consumer-supplied composite markup inside text-only slots, especially custom Select portal labels, arbitrary inline title icons and external DataTable renderers, still needs visual review. Native controls and their layout direction should be tested in the general-purpose direction-marked containers with nested fields.
+
+## Original commit regression evidence
+
+The checks and generated-artifact inventory below describe the original commit. The repair uses the revised geometry fixture and the local source checks recorded in the follow-up report.
 
 - Browser fixture `apps/docs/tests/text-direction-quality.html` and `text-direction-quality.tsx` covers Persian, Arabic, Hebrew, mixed/English text, alignment and explicit direction, a sole bdi, ordinary isolates, truncate/clamp specimens, representative controls and table cells, and ordinary/specialized editable values.
-- Source tests `scripts/tests/text-direction.test.mjs` cover the bdi helper, fragment and explicit-direction handling, control text grouping, and core's alignment/paragraph rule.
+- Source tests `scripts/tests/text-direction.test.mjs` cover the bdi helper, fragment and explicit-direction handling, control text grouping, and core's alignment and field rule.
 - Documentation instructions in `apps/docs/tests/README.md`, `docs/design-language.md`, `docs/component-quality.md` and the authored AI guidance explain the behavior, browser fallback, and visual review.
 - Changeset `.changeset/mixed-script-text-direction.md` assigns a patch to each affected package. No release operations were run.
 

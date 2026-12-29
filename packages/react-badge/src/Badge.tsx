@@ -1,4 +1,4 @@
-import { cn } from "@virtari-packages/utils";
+import { cn, controlText } from "@virtari-packages/utils";
 import type { Ref, ReactNode, MouseEvent } from "react";
 import { cloneElement, isValidElement, useState } from "react";
 import { Slot, Slottable } from "@virtari-packages/primitives/slot";
@@ -80,8 +80,13 @@ function resolveLegacy(
 
 const COUNT = /^\p{Nd}[\p{Nd}.,٬٫]*\+?$/u;
 
+function badgeLabel(children: ReactNode, dir = "auto") {
+  const plain = typeof children === "string" || typeof children === "number";
+  return <span className={cn("vds-badge-label", plain && "vds-control-text")} dir={plain ? dir : undefined}>{plain ? children : controlText(children, undefined, dir)}</span>;
+}
+
 /** A label that is a number rolls to its next value: up when it grows, down when it shrinks. */
-function BadgeLabel({ children }: { children?: ReactNode }) {
+function BadgeLabel({ children, dir = "auto" }: { children?: ReactNode; dir?: string }) {
   const text = typeof children === "number" || typeof children === "string" ? String(children) : null;
   const [shown, setShown] = useState({ text, from: null as string | null, up: true, turn: 0 });
   if (text !== shown.text) {
@@ -94,9 +99,9 @@ function BadgeLabel({ children }: { children?: ReactNode }) {
       turn: shown.turn + 1,
     });
   }
-  if (shown.from === null) return <span className="vds-badge-label vds-control-text">{children}</span>;
+  if (shown.from === null) return badgeLabel(children, dir);
   return (
-    <span key={shown.turn} className="vds-badge-label vds-control-text" data-roll={shown.up ? "up" : "down"} data-from={shown.from}>
+    <span key={shown.turn} dir={dir} className="vds-badge-label vds-control-text" data-roll={shown.up ? "up" : "down"} data-from={shown.from}>
       <span className="vds-badge-count">{children}</span>
     </span>
   );
@@ -126,9 +131,9 @@ export function Badge({
   const interactive = !!onClick && !asChild;
   // Keep the semantic child as Slot's root, including in dot-only mode.
   // A label wrapper lets long text shrink without compressing either icon slot.
-  const content = asChild && isValidElement<{ children?: ReactNode }>(children)
-    ? cloneElement(children, undefined, dotOnly ? null : <span className="vds-badge-label vds-control-text">{children.props.children}</span>)
-    : <BadgeLabel>{children}</BadgeLabel>;
+  const content = asChild && isValidElement<{ children?: ReactNode; dir?: string }>(children)
+    ? cloneElement(children, undefined, dotOnly ? null : badgeLabel(children.props.children, children.props.dir ?? props.dir))
+    : <BadgeLabel dir={props.dir}>{children}</BadgeLabel>;
 
   return (
     <Comp

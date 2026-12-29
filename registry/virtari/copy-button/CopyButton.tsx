@@ -98,7 +98,7 @@ export const CopyButton = forwardRef<HTMLButtonElement, CopyButtonProps>(functio
         <IconCheck aria-hidden focusable={false} data-shown={copied} />
       </span>
       {label && (
-        <span className="vds-copy-button__label vds-control-text">
+        <span dir={props.dir ?? "auto"} className="vds-copy-button__label vds-control-text">
           <LiquidSwap>{feedback || label}</LiquidSwap>
         </span>
       )}

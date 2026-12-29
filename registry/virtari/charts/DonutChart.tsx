@@ -131,12 +131,12 @@ function DonutPlot({ name, data, total, caption, thickness, half, focus, height,
         />
       </PieChart>
       <div
-        className="vds-chart-center" data-half={half || undefined} dir={rtl ? "rtl" : "ltr"} data-vds-dir="" role="status"
+        className="vds-chart-center" data-half={half || undefined} dir={rtl ? "rtl" : "ltr"} role="status"
         /* The hole as a share of the radius the pie is drawn from, less the curve at the height of the text. */
         style={{ "--_hole": (parseFloat(radius) / 100) * (1 - thickness) * 0.9 } as CSSProperties}
       >
         <ChartValue tight value={active?.value ?? total} format={format} locale={locale} />
-        <span className="vds-chart-caption vds-bidi">{active ? seriesLabel(active) : caption}</span>
+        <span dir="auto" className="vds-chart-caption vds-bidi">{active ? seriesLabel(active) : caption}</span>
       </div>
     </div>
   );

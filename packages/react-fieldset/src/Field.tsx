@@ -62,6 +62,7 @@ export function composeFieldDescribedBy(
 function renderMetaRow(
   kind: string,
   items: FieldMetaDescriptor[],
+  dir?: string,
 ) {
   if (items.length === 0) return null;
 
@@ -76,20 +77,24 @@ function renderMetaRow(
 
     return (
       <div className="vds-field-meta-slot" data-align={align}>
-        {slotItems.map((item, index) => (
-          <div
-            key={`${kind}-${align}-${index}`}
-            id={item.id}
-            role={item.kind === "error" ? "alert" : undefined}
-            className={cn(
-              "vds-field-meta-item",
-              item.kind !== "counter" && "vds-bidi",
-              `vds-field-meta-item--${item.kind}`,
-            )}
-          >
-            {item.content}
-          </div>
-        ))}
+        {slotItems.map((item, index) => {
+          const text = item.kind !== "counter" && (typeof item.content === "string" || typeof item.content === "number");
+          return (
+            <div
+              key={`${kind}-${align}-${index}`}
+              id={item.id}
+              dir={text ? dir ?? "auto" : undefined}
+              role={item.kind === "error" ? "alert" : undefined}
+              className={cn(
+                "vds-field-meta-item",
+                text && "vds-bidi",
+                `vds-field-meta-item--${item.kind}`,
+              )}
+            >
+              {item.content}
+            </div>
+          );
+        })}
       </div>
     );
   };
@@ -167,6 +172,7 @@ export function Field({
             [descriptionItem, errorItem, counterItem].filter(
               Boolean,
             ) as FieldMetaDescriptor[],
+            props.dir,
           ),
         ]
       : [
@@ -175,15 +181,17 @@ export function Field({
             [descriptionItem, counterItem].filter(
               Boolean,
             ) as FieldMetaDescriptor[],
+            props.dir,
           ),
           renderMetaRow(
             "error",
             [errorItem].filter(Boolean) as FieldMetaDescriptor[],
+            props.dir,
           ),
         ];
   const hasMeta = metaRows.some(Boolean);
   const labelNode = typeof label === "string"
-    ? <span className="vds-bidi">{label}</span> : label;
+    ? <span dir={restLabelProps.dir ?? props.dir ?? "auto"} className="vds-bidi">{label}</span> : label;
 
   return (
     <div

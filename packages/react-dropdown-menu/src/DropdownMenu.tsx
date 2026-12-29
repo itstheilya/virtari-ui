@@ -1,4 +1,4 @@
-import { controlText, cn, useComposedRefs, useDirection, useTravelingHighlight } from "@virtari-packages/utils";
+import { bidiText, controlText, cn, useComposedRefs, useDirection, useTravelingHighlight } from "@virtari-packages/utils";
 import { useLayoutEffect, useState, type ComponentRef, type Ref } from "react";
 import * as DropdownMenuPrimitive from "@virtari-packages/primitives/dropdown-menu";
 import { DirectionProvider } from "@virtari-packages/primitives/direction";
@@ -68,7 +68,7 @@ export function DropdownMenuItem({
       className={cn("vds-dropdown-menu-item", className)}
       {...props}
     >
-      {props.asChild ? children : controlText(children, "vds-bidi")}
+      {props.asChild ? children : controlText(bidiText(children, "vds-bidi", props.dir), "vds-bidi", props.dir)}
     </DropdownMenuPrimitive.Item>
   );
 }
@@ -93,7 +93,7 @@ export function DropdownMenuSubTrigger({
       className={cn("vds-dropdown-menu-item", className)}
       {...props}
     >
-      {controlText(children, "vds-bidi")}
+      {controlText(bidiText(children, "vds-bidi", props.dir), "vds-bidi", props.dir)}
       <svg
         className="vds-dropdown-menu-sub-chevron"
         width="12"
@@ -202,7 +202,7 @@ export function DropdownMenuLabel({
     <DropdownMenuPrimitive.Label
       ref={ref}
       className={cn("vds-dropdown-menu-label vds-bidi", className)}
-      {...props}
+      {...props} dir={props.dir ?? "auto"}
     />
   );
 }

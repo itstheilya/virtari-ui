@@ -26,7 +26,7 @@ export function TextCell({
       data-weight={weight}
       data-muted={muted ? "" : undefined}
       data-truncate={truncate ? "" : undefined}
-      className={cn("vds-data-table-text-cell vds-bidi", className)}
+      dir="auto" className={cn("vds-data-table-text-cell vds-bidi", className)}
     >
       {bidiText(value ?? "—")}
     </span>

@@ -91,7 +91,7 @@ export function Heading({
       data-sections={sections ? "" : undefined}
       {...props}
     >
-      {children == null && !sections ? children : withSections("vds-heading", children, asChild, leftSection, rightSection)}
+      {children == null && !sections ? children : withSections("vds-heading", children, asChild, leftSection, rightSection, false, props.dir)}
     </Comp>
   );
 }

@@ -241,7 +241,6 @@ export function MobilePickerSurface({
           className={cn("vds-picker-mobile-surface", "vds-picker-mobile-dialog", className)}
           onOpenAutoFocus={focusSurfaceOnOpen}
           dir={dir}
-          data-vds-dir=""
           onCloseAutoFocus={onCloseAutoFocus}
         >
           <DialogHeader variant="bordered" className="vds-picker-mobile-header">
@@ -294,7 +293,6 @@ export function MobilePickerSurface({
         className={cn("vds-picker-mobile-surface", "vds-picker-mobile-drawer", className)}
         onOpenAutoFocus={focusSurfaceOnOpen}
         dir={dir}
-        data-vds-dir=""
         onCloseAutoFocus={onCloseAutoFocus}
       >
         <DrawerHandle />

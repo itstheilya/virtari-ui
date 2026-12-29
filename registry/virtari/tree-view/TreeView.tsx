@@ -326,7 +326,7 @@ export function TreeViewItem({
             {icon}
           </span>
         )}
-        <span id={labelId} className="vds-tree-view-label vds-bidi">{bidiText(label)}</span>
+        <span id={labelId} dir={props.dir ?? "auto"} className="vds-tree-view-label vds-bidi">{bidiText(label)}</span>
       </div>
       {hasChildren && (
         <TreeViewContext value={{ ...context, level: level + 1 }}>

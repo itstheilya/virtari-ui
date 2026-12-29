@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { cn, controlText, useComposedRefs, useDirection } from "@virtari-packages/utils";
+import { bidiText, cn, controlText, useComposedRefs, useDirection } from "@virtari-packages/utils";
 import { useDirection as usePrimitiveDirection } from "@virtari-packages/primitives/direction";
 import * as RadioGroupPrimitive from "@virtari-packages/primitives/radio-group";
 import type { ComponentRef, Ref, ReactNode } from "react";
@@ -52,7 +52,6 @@ export function SegmentedControl({
     <RadioGroupPrimitive.Root
       ref={composedRef}
       dir={direction}
-      data-vds-dir={dir === undefined ? "" : undefined}
       orientation={orientation}
       disabled={disabled}
       data-full-width={fullWidth ? "true" : undefined}
@@ -107,7 +106,7 @@ export function SegmentedControlItem({
             {icon}
           </span>
         )}
-        {controlText(children)}
+        {controlText(bidiText(children, "vds-control-text", props.dir), undefined, props.dir)}
       </span>
     </RadioGroupPrimitive.Item>
   );

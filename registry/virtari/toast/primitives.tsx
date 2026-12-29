@@ -48,7 +48,7 @@ export function ToastTitle({ className, ref, ...props }: ToastTitleProps) {
     <ToastPrimitive.Title
       ref={ref}
       className={cn("vds-toast__title vds-bidi", className)}
-      {...props}
+      {...props} dir={props.dir ?? "auto"}
     />
   );
 }
@@ -67,7 +67,7 @@ export function ToastDescription({
     <ToastPrimitive.Description
       ref={ref}
       className={cn("vds-toast__description vds-bidi", className)}
-      {...props}
+      {...props} dir={props.dir ?? "auto"}
     />
   );
 }

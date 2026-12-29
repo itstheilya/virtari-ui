@@ -52,7 +52,7 @@ function FunnelPlot({ data, color, kept, overall, state, tight, onSelect }: {
   };
   const { rtl } = state;
   return (
-    <div ref={ref} className="vds-chart-funnel" data-upright={upright || undefined} dir={rtl ? "rtl" : "ltr"} data-vds-dir="" onPointerLeave={() => point(null)}>
+    <div ref={ref} className="vds-chart-funnel" data-upright={upright || undefined} dir={rtl ? "rtl" : "ltr"} onPointerLeave={() => point(null)}>
       {width > 0 && (
         <svg width={upright ? thickness : length} height={upright ? length : thickness} aria-hidden="true">
           <defs>
@@ -79,9 +79,9 @@ function FunnelPlot({ data, color, kept, overall, state, tight, onSelect }: {
           <li key={stage.key} data-dim={(active !== null && active !== i) || undefined} onPointerEnter={() => point(i)}>
             {i > 0 && <span className="vds-chart-funnel-kept">{kept[i]}</span>}
             <Stage onPress={onSelect && (() => onSelect(stage, i))} onFocus={() => point(i)} onBlur={() => point(null)}>
-              <span className="vds-chart-funnel-name vds-bidi">{seriesLabel(stage)}</span>
+              <span dir="auto" className="vds-chart-funnel-name vds-bidi">{seriesLabel(stage)}</span>
               <span className="vds-chart-funnel-value">{tight(stage.value)}</span>
-              <span className="vds-chart-caption vds-bidi">{overall[i]}</span>
+              <span dir="auto" className="vds-chart-caption vds-bidi">{overall[i]}</span>
             </Stage>
           </li>
         ))}

@@ -40,10 +40,10 @@ export function AvatarCell({
       {(primary || secondary) && (
         <div className="vds-data-table-avatar-cell-text">
           {primary && (
-            <span className="vds-data-table-avatar-cell-primary vds-bidi">{bidiText(primary)}</span>
+            <span dir="auto" className="vds-data-table-avatar-cell-primary vds-bidi">{bidiText(primary)}</span>
           )}
           {secondary && (
-            <span className="vds-data-table-avatar-cell-secondary vds-bidi">
+            <span dir="auto" className="vds-data-table-avatar-cell-secondary vds-bidi">
               {bidiText(secondary)}
             </span>
           )}

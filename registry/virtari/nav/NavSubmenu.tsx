@@ -3,6 +3,7 @@ import {
   FloatingPortal,
   type FloatingContext,
 } from "@floating-ui/react";
+import { bidiText } from "../../lib/utils/bidiText";
 import { cn } from "../../lib/utils/cn";
 import { useRef, type CSSProperties, type HTMLAttributes, type ReactNode, type Ref } from "react";
 import { useNavContext, useNavSubmenuContext, type NavSubmenuContextValue } from "./context";
@@ -126,7 +127,7 @@ export function NavSubmenu({
           <PanelMotion panelRef={panelRef} ctx={ctx} />
           {showPopoverHeading ? (
             <div className="vds-nav__popover-header">
-              <span id={headingId} className="vds-nav__popover-title vds-bidi">
+              <span id={headingId} dir={rest.dir ?? "auto"} className="vds-nav__popover-title vds-bidi">
                 {popoverHeading}
               </span>
             </div>
@@ -254,7 +255,7 @@ export function NavMega({
           <PanelMotion panelRef={panelRef} ctx={ctx} />
           {showPopoverHeading ? (
             <div className="vds-nav__popover-header">
-              <span id={headingId} className="vds-nav__popover-title vds-bidi">
+              <span id={headingId} dir={rest.dir ?? "auto"} className="vds-nav__popover-title vds-bidi">
                 {popoverHeading}
               </span>
             </div>
@@ -287,7 +288,7 @@ export function NavMegaSection({
       {...rest}
     >
       {heading != null && (
-        <span className="vds-nav__mega-section-title vds-bidi">{heading}</span>
+        <span dir={rest.dir ?? "auto"} className="vds-nav__mega-section-title vds-bidi">{heading}</span>
       )}
       {children}
     </div>

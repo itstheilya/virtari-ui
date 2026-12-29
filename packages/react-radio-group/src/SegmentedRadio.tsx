@@ -33,7 +33,6 @@ export function SegmentedRadio({
     <RadioGroupPrimitive.Root
       ref={composedRef}
       dir={direction}
-      data-vds-dir={dir === undefined ? "" : undefined}
       orientation={orientation}
       disabled={disabled}
       aria-invalid={error || undefined}
@@ -66,7 +65,7 @@ export function SegmentedRadioItem({
       className={cn("vds-segmented-radio-item", className)}
       {...props}
     >
-      {controlText(children, "vds-bidi")}
+      {controlText(children, "vds-bidi", props.dir)}
     </RadioGroupPrimitive.Item>
   );
 }

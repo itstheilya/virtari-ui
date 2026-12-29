@@ -13,7 +13,7 @@ export function Label({ className, ref, ...props }: LabelProps) {
     <LabelPrimitive.Root
       ref={ref}
       className={cn("vds-label vds-bidi", className)}
-      {...props}
+      {...props} dir={props.dir ?? "auto"}
     />
   );
 }
