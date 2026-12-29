@@ -14529,7 +14529,7 @@
 {"id":"packages/react-nav/src/Nav.tsx","sha256":"94dcb253eb5f748691596fdb9feefaaf1d3ecaf24f8f332e89cdf0e2a52dfa48","bytes":4626,"kind":"tsx"},
 {"id":"packages/react-nav/src/NavItem.tsx","sha256":"d138abb378a2d5b236ef7bf9bb9717751b1b1d8eb134a251c5af9e4138420d52","bytes":12200,"kind":"tsx"},
 {"id":"packages/react-nav/src/NavList.tsx","sha256":"34287212cce523e5a3cfea5e940164a40928599cce2747f5c9576bb68f7f9d66","bytes":4326,"kind":"tsx"},
-{"id":"packages/react-nav/src/NavSubmenu.tsx","sha256":"c454a497242c7d508078166f024f862005ccb638913535bf6b2a41440710fc73","bytes":10054,"kind":"tsx"},
+{"id":"packages/react-nav/src/NavSubmenu.tsx","sha256":"267bd1da9ef50c620ee4d8b9ea1b5900d6d2267a9afd37354305b18915dcd32d","bytes":10044,"kind":"tsx"},
 {"id":"packages/react-nav/src/context.ts","sha256":"2896c1b36339c34edbb1803c121e11ef494e7a58c53f0537cb0612c8e8c11725","bytes":8116,"kind":"ts"},
 {"id":"packages/react-nav/src/index.ts","sha256":"8bf07ed22d8ddf719d1fcc12e4bb9d3382534fc2b2820bbad9def7d1e1b2f1bf","bytes":1013,"kind":"ts"},
 {"id":"packages/react-nav/src/usePanelMotion.ts","sha256":"694df029fb16e653a0290b12ed51891fa48fac450a4da739244f631e0c621d12","bytes":3164,"kind":"ts"},

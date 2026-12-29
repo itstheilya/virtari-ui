@@ -3,7 +3,7 @@ import {
   FloatingPortal,
   type FloatingContext,
 } from "@floating-ui/react";
-import { bidiText, cn } from "@virtari-packages/utils";
+import { cn } from "@virtari-packages/utils";
 import { useRef, type CSSProperties, type HTMLAttributes, type ReactNode, type Ref } from "react";
 import { useNavContext, useNavSubmenuContext, type NavSubmenuContextValue } from "./context";
 import { usePanelMotion } from "./usePanelMotion";

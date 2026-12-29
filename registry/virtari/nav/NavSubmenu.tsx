@@ -3,7 +3,6 @@ import {
   FloatingPortal,
   type FloatingContext,
 } from "@floating-ui/react";
-import { bidiText } from "../../lib/utils/bidiText";
 import { cn } from "../../lib/utils/cn";
 import { useRef, type CSSProperties, type HTMLAttributes, type ReactNode, type Ref } from "react";
 import { useNavContext, useNavSubmenuContext, type NavSubmenuContextValue } from "./context";
