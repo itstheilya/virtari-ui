@@ -738,6 +738,22 @@ export function nowAsTime(
 ): TimeValue;
 ```
 
+Source: `packages/react-date-picker/src/typed-clock-value.ts`
+
+```tsx
+export function resolveTypedClock(hourText: string, minuteText: string, suffix: string);
+```
+
+Source: `packages/react-date-picker/src/typed-clock.ts`
+
+```tsx
+export function useTypedClock(
+  state: DateFieldState,
+  fieldRef: RefObject<HTMLDivElement | null>,
+  groupRef = fieldRef,
+);
+```
+
 Source: `packages/react-date-picker/src/Wheel.tsx`
 
 ```tsx
@@ -792,5 +808,7 @@ export function ScrollWheel({
 - `packages/react-date-picker/src/TimeField.css`
 - `packages/react-date-picker/src/TimeField.tokens.css`
 - `packages/react-date-picker/src/TimeField.tsx`
+- `packages/react-date-picker/src/typed-clock-value.ts`
+- `packages/react-date-picker/src/typed-clock.ts`
 - `packages/react-date-picker/src/Wheel.tsx`
 - `packages/react-date-picker/package.json`
