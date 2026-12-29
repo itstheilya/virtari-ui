@@ -10,6 +10,7 @@ import {
 } from "@react-stately/datepicker";
 import { useLocale } from "@react-aria/i18n";
 import { LocaleScope } from "./locale-scope";
+import { useTypedClock } from "./typed-clock";
 import { createCalendar, resolveLocale, type CalendarSystem, type DateValue } from "./date-utils";
 import type { DatePickerSize, DatePickerAppearance } from "./context";
 
@@ -82,6 +83,7 @@ const DateFieldContent = forwardRef<HTMLDivElement, DateFieldProps>(function Dat
   const mergedRef = useComposedRefs(localRef, ref);
   const { labelProps, fieldProps, inputProps, descriptionProps, errorMessageProps } =
     useDateField({ ...props, inputRef: nativeInputRef, label, isInvalid: invalid ?? props.isInvalid }, state, localRef);
+  useTypedClock(state, localRef);
 
   const isInvalid = invalid ?? state.isInvalid;
 

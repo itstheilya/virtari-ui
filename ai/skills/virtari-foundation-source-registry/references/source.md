@@ -3311,6 +3311,7 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
         "itstheilya/virtari-ui/drawer#cli-v0.2.0",
         "itstheilya/virtari-ui/icons#cli-v0.2.0",
         "itstheilya/virtari-ui/primitive-popover#cli-v0.2.0",
+        "itstheilya/virtari-ui/primitive-use-layout-effect#cli-v0.2.0",
         "itstheilya/virtari-ui/radio-group#cli-v0.2.0",
         "itstheilya/virtari-ui/util-cn#cli-v0.2.0",
         "itstheilya/virtari-ui/util-spring#cli-v0.2.0",
@@ -3438,6 +3439,16 @@ Read [source-registry.md](../../virtari-design-system/references/source-registry
           "path": "registry/virtari/date-picker/TimeField.tsx",
           "type": "registry:file",
           "target": "~/src/virtari/components/date-picker/TimeField.tsx"
+        },
+        {
+          "path": "registry/virtari/date-picker/typed-clock-value.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/date-picker/typed-clock-value.ts"
+        },
+        {
+          "path": "registry/virtari/date-picker/typed-clock.ts",
+          "type": "registry:file",
+          "target": "~/src/virtari/components/date-picker/typed-clock.ts"
         },
         {
           "path": "registry/virtari/date-picker/Wheel.tsx",
